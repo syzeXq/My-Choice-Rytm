@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11151d">
+  <meta name="description" content="Один день із життя вчительки. Зробіть десять виборів і оберіть звичку, яку хочете перенести в життя.">
+  <title>THE CHOICE — Один день</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="scenes.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#game">До гри</a>
+  <div class="shell">
+    <header class="site-header">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span><span>THE CHOICE<span class="mark-period">.</span></span></div>
+      <div class="journey" id="journey" hidden>
+        <span id="step-label"></span>
+        <div class="progress" id="progress" role="progressbar" aria-label="Завершені рішення" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"></div>
+      </div>
+      <span class="game-name" id="game-name">Один день</span>
+    </header>
+
+    <main id="game" tabindex="-1">
+      <section class="layout cover" id="intro" aria-labelledby="intro-title">
+        <figure class="scene-frame cover-frame">
+          <img src="assets/bed.webp" alt="Вчителька з довгим білим волоссям біля ліжка у світлі ранкового сонця" fetchpriority="high" width="1536" height="1024">
+        </figure>
+        <div class="panel intro-panel">
+          <p class="eyebrow"><span class="daylight" aria-hidden="true"></span>Історія вчительки</p>
+          <h1 id="intro-title" tabindex="-1"><span>Один</span> <span>день</span></h1>
+          <p class="intro-copy">Від першого будильника до останнього відео. Проживіть мій день і зробіть десять щоденних виборів.</p>
+          <button type="button" class="button amber" id="start">Почати день</button>
+        </div>
+      </section>
+
+      <section class="layout play" id="play" aria-labelledby="scene-title" hidden>
+        <figure class="scene-frame" id="scene-frame">
+          <img id="scene-image" alt="" width="1536" height="1024">
+        </figure>
+        <div class="panel scene-panel">
+          <div class="scene-meta"><time id="scene-time"></time><span id="scene-place"></span></div>
+          <h1 id="scene-title" tabindex="-1"></h1>
+          <p class="scene-context" id="scene-context"></p>
+          <p class="thought" id="thought"></p>
+          <div class="answers" id="answers" aria-label="Варіанти рішення" role="group"></div>
+          <div class="feedback" id="feedback" role="status" aria-atomic="true"></div>
+          <footer class="scene-actions">
+            <button type="button" class="button quiet hint-open" id="hint-open" aria-haspopup="dialog"><span class="hint-symbol" aria-hidden="true">?</span>Підказки Нікіти</button>
+            <button type="button" class="button amber" id="next" hidden>Далі</button>
+          </footer>
+        </div>
+      </section>
+
+      <section class="layout result" id="result" aria-labelledby="result-title" hidden>
+        <div class="result-story">
+          <img class="result-image" src="assets/evening.webp" alt="" width="1536" height="1024" loading="lazy">
+          <div class="result-summary">
+            <p class="eyebrow"><span class="daylight" aria-hidden="true"></span><time datetime="22:00">22:00</time><span>Підсумок дня</span></p>
+            <h1 id="result-title" tabindex="-1">Мій день завершено</h1>
+            <p class="score"><strong id="score"></strong><span>вдалих рішень</span></p>
+            <p class="score-caption" id="score-caption"></p>
+          </div>
+        </div>
+        <section class="habit-panel" aria-labelledby="habit-section-title">
+          <div class="habit-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 27V15m0 5c-6 0-10-4-10-10 6 0 10 4 10 10Zm0-4c0-6 4-10 10-10 0 6-4 10-10 10Z"/><path d="M10 27h12"/></svg></div>
+          <h2 id="habit-section-title">Від одного дня<br>до 30 днів</h2>
+          <div class="habit-suggestion">
+            <p class="habit-label" id="habit-label">Звичка на завтра</p>
+            <h3 id="habit-title"></h3>
+            <p id="habit-description"></p>
+          </div>
+          <div class="habit-links">
+            <a class="button lime" href="https://syzexq.github.io/Rytm/" target="_blank" rel="noopener noreferrer">Відкрити “Ритм”<span class="sr-only"> (нова вкладка)</span></a>
+            <a class="button outline" href="https://syzexq.github.io/Rytm/healthplan.html#program" target="_blank" rel="noopener noreferrer">Переглянути програму на 30 днів<span class="sr-only"> (нова вкладка)</span></a>
+          </div>
+          <p class="rytm-credit">Особиста програма зміцнення здоров’я · Іван Чорновіл</p>
+        </section>
+        <div class="result-actions">
+          <details class="review" id="review"><summary>Переглянути мої рішення</summary><ol id="review-list"></ol></details>
+          <button type="button" class="button quiet restart" id="restart">Пройти ще раз</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">Гру створив Нікіта</footer>
+  </div>
+
+  <dialog class="hints" id="hints" aria-labelledby="hint-title">
+    <div class="dialog-head"><h2 id="hint-title">Підказки Нікіти</h2><button type="button" class="icon-button" id="hint-close" aria-label="Закрити підказки" autofocus><span aria-hidden="true">×</span></button></div>
+    <div id="hint-list"></div>
+  </dialog>
+  <noscript><p class="no-script">Для проходження гри увімкніть JavaScript у браузері.</p></noscript>
+</body>
+</html>
